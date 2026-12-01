@@ -209,10 +209,10 @@ abbr { text-decoration: none; }
     <div class="container">
       <div>
         <h1 id="name">박정민</h1>
-        <p class="lead"><abbr>FPGA</abbr>와 <abbr>MCU</abbr>, 하드웨어 양쪽에서 직접 동작하는 시스템을 만드는 엔지니어</p>
+        <p class="lead"><abbr>FPGA</abbr> <abbr>RTL</abbr> 설계와 <abbr>MCU</abbr> firmware를 함께 구현하는 엔지니어</p>
         <p class="intro">
-          컴퓨터공학을 전공했고 디지털 <abbr>RTL</abbr> 설계, SystemVerilog/UVM 검증, <abbr>STM32</abbr> 펌웨어를 다룹니다.
-          설계한 모듈은 직접 만든 testbench로 확인하고, simulation과 보드 동작이 어긋나면 waveform으로 범위를 좁혀 원인을 찾습니다.
+          컴퓨터공학을 전공했고, 디지털 <abbr>RTL</abbr> 설계, SystemVerilog/UVM 검증, <abbr>STM32</abbr> firmware 개발을 수행했습니다.
+          설계한 모듈은 직접 만든 testbench로 확인하고, simulation과 보드 동작이 다르면 waveform과 <abbr>ILA</abbr> capture로 원인 구간을 특정합니다.
         </p>
         <div class="actions">
           <a class="btn btn--primary" href="mailto:roro.rolling14@gmail.com">roro.rolling14@gmail.com</a>
@@ -280,7 +280,7 @@ abbr { text-decoration: none; }
         </div>
         <div class="cap s5">
           <h3><abbr>CPU</abbr> 설계와 버스</h3>
-          <p><abbr>RV32I</abbr> <abbr>ISA</abbr>(R/I/S/B/U/J)를 single-cycle로 구현한 뒤 multi-cycle로 재설계했고, <abbr>AMBA</abbr> <abbr>APB</abbr>로 <abbr>RAM</abbr>과 <abbr>GPIO</abbr> peripheral을 연결했습니다. C 코드를 <abbr>RISC</abbr>-V로 컴파일해 <abbr>ROM</abbr>에 올리는 흐름까지 다룰 수 있습니다.</p>
+          <p><abbr>RV32I</abbr> <abbr>ISA</abbr>(R/I/S/B/U/J)를 single-cycle로 구현한 뒤 multi-cycle로 재설계했고, <abbr>AMBA</abbr> <abbr>APB</abbr>로 <abbr>RAM</abbr>과 <abbr>GPIO</abbr> peripheral을 연결했습니다. C 코드를 <abbr>RISC</abbr>-V <abbr>GCC</abbr>로 컴파일하고 <abbr>HEX</abbr>로 변환해 <code>$readmemh</code>로 <abbr>ROM</abbr>에 적재합니다.</p>
           <ul class="tools"><li><abbr>RISC</abbr>-V <abbr>RV32I</abbr></li><li><abbr>AMBA</abbr> <abbr>APB</abbr></li><li><abbr>RISC</abbr>-V <abbr>GCC</abbr></li></ul>
         </div>
         <div class="cap s3">
@@ -290,12 +290,12 @@ abbr { text-decoration: none; }
         </div>
         <div class="cap s4">
           <h3>Debugging</h3>
-          <p>Waveform으로 원인 구간을 좁히고, <abbr>FPGA</abbr>에서는 <abbr>ILA</abbr>로 내부 신호를 trigger 조건에 맞춰 캡처해 simulation 결과와 비교합니다. Linux 환경에서 <abbr>EDA</abbr> tool을 사용합니다.</p>
+          <p>Waveform으로 원인 구간을 좁히고, <abbr>FPGA</abbr>에서는 <abbr>ILA</abbr>로 내부 신호를 trigger 조건에 맞춰 캡처해 simulation 결과와 비교합니다. Linux 환경에서 <abbr>VCS</abbr>로 compile·simulation을 실행하고 Verdi(FSDB)로 waveform을 분석합니다.</p>
           <ul class="tools"><li><abbr>ILA</abbr></li><li>Verdi</li><li>Linux</li><li>vi</li></ul>
         </div>
         <div class="cap s7">
           <h3>Embedded Firmware</h3>
-          <p><abbr>STM32F411</abbr>에서 <abbr>HAL</abbr>과 register 직접 제어(baremetal <abbr>GPIO</abbr>)를 모두 다룹니다. Timer interrupt, <abbr>EXTI</abbr>, <abbr>PWM</abbr>, <abbr>I2C</abbr> device driver(<abbr>LCD</abbr>, <abbr>DS3231</abbr> <abbr>RTC</abbr>), <abbr>DHT11</abbr>·<abbr>SR04</abbr> 센서, FreeRTOS task·queue·mutex, 직접 정의한 <abbr>UART</abbr> packet protocol을 쓰고, driver, service, app 계층으로 firmware를 구조화합니다.</p>
+          <p><abbr>STM32F411</abbr>에서 <abbr>HAL</abbr> API와 register 직접 접근(baremetal <abbr>GPIO</abbr>)으로 peripheral을 제어합니다. Timer interrupt, <abbr>EXTI</abbr>, <abbr>PWM</abbr>, <abbr>I2C</abbr> device driver(<abbr>LCD</abbr>, <abbr>DS3231</abbr> <abbr>RTC</abbr>), <abbr>DHT11</abbr>·<abbr>SR04</abbr> 센서, FreeRTOS task·queue·mutex, 직접 정의한 <abbr>UART</abbr> packet protocol을 구현했고, firmware는 driver, service, app 계층으로 나눠 작성합니다.</p>
           <ul class="tools"><li>C</li><li>FreeRTOS</li><li><abbr>STM32</abbr> <abbr>HAL</abbr></li><li>STM32CubeIDE</li><li><abbr>I2C</abbr></li><li><abbr>PWM</abbr></li></ul>
         </div>
         <div class="cap s5">
@@ -337,7 +337,7 @@ abbr { text-decoration: none; }
         <div>
           <h3><a href="https://github.com/jeongmin-0113/proj_rv32i_multi_cycle_cpu" target="_blank" rel="noopener">Multi-cycle <abbr>RV32I</abbr> <abbr>CPU</abbr>와 <abbr>APB</abbr> SoC</a></h3>
           <p class="repo"><a href="https://github.com/jeongmin-0113/proj_rv32i_multi_cycle_cpu" target="_blank" rel="noopener">github.com/jeongmin-0113/proj_rv32i_multi_cycle_cpu</a></p>
-          <p class="lede"><abbr>RV32I</abbr> 정수 명령어를 지원하는 <abbr>CPU</abbr>를 single-cycle로 만든 뒤 multi-cycle로 재설계하고, <abbr>APB</abbr> 버스로 <abbr>RAM</abbr>과 <abbr>GPIO</abbr>를 붙였습니다. C로 쓴 1~10 누적합 프로그램을 <abbr>RISC</abbr>-V로 컴파일해 <abbr>ROM</abbr>에 올리고, 결과값 55가 <abbr>RAM</abbr>에 저장되는 것까지 waveform으로 확인했습니다.</p>
+          <p class="lede"><abbr>RV32I</abbr> 정수 명령어를 지원하는 <abbr>CPU</abbr>를 single-cycle로 만든 뒤 multi-cycle로 재설계하고, <abbr>APB</abbr> 버스로 <abbr>RAM</abbr>과 <abbr>GPIO</abbr>를 연결했습니다. C로 작성한 1~10 누적합 프로그램을 <abbr>RISC</abbr>-V로 컴파일해 <abbr>ROM</abbr>에 적재하고, 결과값 55가 <abbr>RAM</abbr>에 저장되는 것까지 waveform으로 확인했습니다.</p>
 
           <h4>내가 한 일</h4>
           <ul>
@@ -350,16 +350,16 @@ abbr { text-decoration: none; }
           <h4>고민과 개선</h4>
           <div class="diff">
             <div class="minus"><span class="g">−</span><span class="k">현상</span><span class="v"><abbr>GPIO</abbr> 제어 <abbr>SW</abbr>로 <abbr>ROM</abbr>을 바꾸자 10ns 제약에서 negative slack 발생</span></div>
-            <div class="why"><span class="g">?</span><span class="k">원인</span><span class="v">명령어가 바뀌는 동안 다음 단계 logic이 같은 cycle 안에 묶여 path가 길어짐</span></div>
+            <div class="why"><span class="g">?</span><span class="k">원인</span><span class="v"><abbr>ROM</abbr>에서 나온 instruction이 register 없이 decode와 이후 logic으로 바로 이어져, 한 cycle 안의 combinational path가 길어짐</span></div>
             <div class="plus"><span class="g">+</span><span class="k">개선</span><span class="v">Instruction Register를 추가하고 state별 enable 신호를 다시 짜서 <abbr>WNS</abbr> +0.475ns 확보</span></div>
           </div>
           <div class="diff">
-            <div class="minus"><span class="g">−</span><span class="k">현상</span><span class="v"><abbr>PC</abbr> update path가 critical path 후보로 지목됨</span></div>
+            <div class="minus"><span class="g">−</span><span class="k">현상</span><span class="v">Timing report에서 <abbr>PC</abbr> update path가 critical path로 나타남</span></div>
             <div class="why"><span class="g">?</span><span class="k">원인</span><span class="v">Branch, <abbr>JAL</abbr>, <abbr>JALR</abbr>을 위한 mux 단이 많아 <abbr>PC</abbr> path가 길어짐</span></div>
             <div class="plus"><span class="g">+</span><span class="k">개선</span><span class="v"><abbr>JALR</abbr>의 rs1+imm이 <abbr>ALU</abbr> add와 같다는 점을 이용해 <abbr>ALU</abbr> 결과를 <abbr>PC</abbr> 입력으로 재사용하고 mux 한 단 제거</span></div>
           </div>
 
-          <p class="result">Timing report에서 single-cycle과 multi-cycle 모두 critical path가 datapath가 아니라 <abbr>PC</abbr> next 계산 path라는 점을 확인했습니다. 예상과 달라서 오히려 기억에 남은 결과입니다.</p>
+          <p class="result">Timing report에서 single-cycle과 multi-cycle 모두 critical path가 datapath가 아니라 <abbr>PC</abbr> next 계산 path라는 점을 확인했습니다.</p>
           <p class="note">팀 범위는 multi-cycle <abbr>CPU</abbr>, <abbr>APB</abbr>, <abbr>RAM</abbr>·<abbr>GPIO</abbr> slave, R·I type <abbr>UVM</abbr> 검증까지입니다. Pipeline과 <abbr>APB-UART</abbr> 연동은 포함되지 않았습니다.</p>
         </div>
       </article>
@@ -397,7 +397,7 @@ abbr { text-decoration: none; }
             <div class="plus"><span class="g">+</span><span class="k">개선</span><span class="v">Test의 run_phase에 drop_objection을 추가하고 마지막 sequence 시점(220.5ns)을 waveform으로 확인</span></div>
           </div>
 
-          <p class="result">Coverage 100%라는 숫자를 끝으로 보지 않았습니다. 한 입력에 push와 pop이 함께 오면 두 번 판정되어 count가 맞지 않는 scoreboard의 한계도 결과 보고에 그대로 적었습니다.</p>
+          <p class="result">한 입력에 push와 pop이 동시에 들어오면 두 번 판정되어 count가 어긋나는 scoreboard의 한계는 결과 보고서에 known issue로 기록했습니다.</p>
         </div>
       </article>
 
@@ -426,9 +426,9 @@ abbr { text-decoration: none; }
           <div class="diff">
             <div class="minus"><span class="g">−</span><span class="k">현상</span><span class="v">정상 동작이어야 할 구간에서 testbench가 fail 판정</span></div>
             <div class="why"><span class="g">?</span><span class="k">원인</span><span class="v">Waveform으로 어긋나는 구간을 좁혀 보니 비교 연산의 signed type 때문에 오판정</span></div>
-            <div class="plus"><span class="g">+</span><span class="k">개선</span><span class="v">Data type을 바로잡고 같은 scenario를 다시 돌려 판정 logic 검증</span></div>
+            <div class="plus"><span class="g">+</span><span class="k">개선</span><span class="v">비교 변수의 type을 수정하고 같은 scenario를 다시 실행해 판정 결과 확인</span></div>
           </div>
-          <p class="result"><abbr>DUT</abbr>가 아니라 testbench 쪽 bug였습니다. 검증 환경도 검증 대상이라는 것을 이 프로젝트에서 처음 체감했습니다.</p>
+          <p class="result">원인은 <abbr>DUT</abbr>가 아니라 testbench의 비교 logic이었습니다.</p>
         </div>
       </article>
 
@@ -443,24 +443,24 @@ abbr { text-decoration: none; }
         <div>
           <h3><a href="https://github.com/jeongmin-0113/proj_stm32_RTOS_rc_car" target="_blank" rel="noopener">FreeRTOS 자율주행 <abbr>RC</abbr>카</a></h3>
           <p class="repo"><a href="https://github.com/jeongmin-0113/proj_stm32_RTOS_rc_car" target="_blank" rel="noopener">github.com/jeongmin-0113/proj_stm32_RTOS_rc_car</a></p>
-          <p class="lede">스마트폰 블루투스로 조종하는 수동 모드와, 초음파 센서 3개로 벽을 피해 혼자 코스를 도는 자율주행 모드를 가진 2륜 <abbr>RC</abbr>카입니다. 직각으로 꺾이는 벽 코스를 부딪히지 않고 완주하는 것을 기준으로 개발했고, 주행 영상을 레포에 올려 두었습니다.</p>
+          <p class="lede">스마트폰 블루투스로 조종하는 수동 모드와, 초음파 센서 3개로 벽과의 거리를 측정해 스스로 코스를 주행하는 자율주행 모드를 갖춘 2륜 <abbr>RC</abbr>카입니다. 직각으로 꺾이는 벽 코스를 충돌 없이 완주하는 것을 목표로 개발해 14초에 완주했고, 주행 영상은 repository에 있습니다.</p>
 
           <h4>내가 한 일</h4>
           <ul>
             <li>블루투스, 버튼, <abbr>PC</abbr> 명령, 거리 측정, 모터 제어를 FreeRTOS task 5개로 나누고, 입력 3종은 message queue로 모터 task에 전달. 여러 task가 쓰는 <abbr>LCD</abbr>는 mutex로 보호</li>
             <li><abbr>HC-SR04</abbr> driver를 센서 여러 개를 다루도록 확장하고, echo 시간은 <abbr>EXTI</abbr> 양쪽 edge와 <abbr>DWT</abbr> cycle counter로 측정. 초음파 간섭을 막으려고 앞, 왼쪽, 오른쪽을 17ms 간격으로 하나씩 측정</li>
-            <li>자율주행을 <abbr>STOP</abbr>, <abbr>STRAIGHT</abbr>, <abbr>LEFT</abbr>, <abbr>RIGHT</abbr> 상태머신으로 설계. 앞이 막히면 더 넓은 쪽으로 제자리 회전</li>
+            <li>자율주행을 <abbr>STOP</abbr>, <abbr>STRAIGHT</abbr>, <abbr>LEFT</abbr>, <abbr>RIGHT</abbr> 상태머신으로 설계. 전방 거리가 기준값 미만이면 좌우 거리 중 큰 쪽으로 제자리 회전</li>
             <li><abbr>TIM3</abbr> <abbr>PWM</abbr> 두 채널로 좌우 바퀴 duty를 따로 주는 motor driver와 블루투스(<abbr>HC-05</abbr>) 수동 조종, 수동/자율 mode 전환, 비상 정지 버튼 구현</li>
           </ul>
 
           <h4>고민과 개선</h4>
           <div class="diff">
-            <div class="minus"><span class="g">−</span><span class="k">현상</span><span class="v">앞 거리가 기준값 근처에서 흔들리면 직진과 회전이 계속 번갈아 바뀜</span></div>
+            <div class="minus"><span class="g">−</span><span class="k">현상</span><span class="v">전방 거리가 기준값 근처에서 흔들리면 직진과 회전 상태가 반복 전환됨</span></div>
             <div class="why"><span class="g">?</span><span class="k">원인</span><span class="v">상태에 들어가는 기준과 나오는 기준이 같은 값 하나였음</span></div>
             <div class="plus"><span class="g">+</span><span class="k">개선</span><span class="v">25cm에서 회전을 시작하고 45cm가 되어야 직진으로 돌아오도록 hysteresis 적용</span></div>
           </div>
           <div class="diff">
-            <div class="minus"><span class="g">−</span><span class="k">현상</span><span class="v">벽 보정을 넣었는데도 차가 한쪽 벽으로 계속 붙음</span></div>
+            <div class="minus"><span class="g">−</span><span class="k">현상</span><span class="v">옆벽 거리 보정을 적용했는데도 차체가 한쪽 벽으로 치우침</span></div>
             <div class="why"><span class="g">?</span><span class="k">원인</span><span class="v">보정 값 변수가 unsigned라 −40이 216으로 바뀌어 반대 방향으로 크게 보정됨</span></div>
             <div class="plus"><span class="g">+</span><span class="k">개선</span><span class="v">부호 있는 type으로 바꾸고, 측정 실패 값은 0이나 최대값 대신 직전 유효 값을 유지하도록 정리</span></div>
           </div>
@@ -479,7 +479,7 @@ abbr { text-decoration: none; }
         <div>
           <h3><a href="https://github.com/jeongmin-0113/proj_stm32_elevator" target="_blank" rel="noopener"><abbr>STM32</abbr> 엘리베이터 2대 그룹 제어</a></h3>
           <p class="repo"><a href="https://github.com/jeongmin-0113/proj_stm32_elevator" target="_blank" rel="noopener">github.com/jeongmin-0113/proj_stm32_elevator</a></p>
-          <p class="lede">Step motor로 움직이는 엘리베이터 2대를 3개 층에서 함께 운행하는 firmware를 만들었습니다. 층 호출이 들어오면 두 대 중 더 알맞은 쪽을 골라 배정하고, 같은 호출은 보드 버튼과 <abbr>PC</abbr>에서 보내는 <abbr>UART</abbr> packet 양쪽으로 받습니다.</p>
+          <p class="lede">Step motor로 움직이는 엘리베이터 2대를 3개 층에서 함께 운행하는 firmware를 만들었습니다. 층 호출이 들어오면 두 대 중 cost가 낮은 쪽에 배정하고, 같은 호출은 보드 버튼과 <abbr>PC</abbr>에서 보내는 <abbr>UART</abbr> packet 양쪽으로 받습니다.</p>
 
           <h4>내가 한 일</h4>
           <ul>
@@ -537,7 +537,7 @@ abbr { text-decoration: none; }
             <div class="why"><span class="g">?</span><span class="k">원인</span><span class="v"><abbr>LOAD</abbr> state encoding이 <abbr>RUN</abbr>과 같은 3'b001</span></div>
             <div class="plus"><span class="g">+</span><span class="k">개선</span><span class="v"><abbr>LOAD</abbr>에 고유 encoding 부여. 단위 testbench가 control unit을 거치지 않아 놓쳤다는 점을 확인</span></div>
           </div>
-          <p class="result">하위 module 단독 test만으로는 부족하고, control unit을 포함한 top-level scenario로 검증해야 보드 동작과 맞는다는 것을 배웠습니다. 이후 검증을 깊게 공부하게 된 출발점입니다.</p>
+          <p class="result">State encoding 충돌은 module 단위 testbench로는 드러나지 않았고, 보드에서 control unit을 거치는 실제 동작으로 확인되었습니다.</p>
         </div>
       </article>
     </div>
